@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Świąteczna Ucieczka 🎅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎅</span>
+        <h1>Świąteczna Ucieczka</h1>
+      </div>
+      <div class="hud">
+        <div class="hud-pill" title="Pozostałe pierniczki">
+          <span>🍪</span>
+          <span id="dots-left" class="hud-value">0</span>
+        </div>
+        <div class="hud-pill" title="Życia">
+          <span id="lives" class="hud-value">❤️❤️❤️</span>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Dźwięk" title="Dźwięk">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <div class="board-frame">
+        <canvas id="game-canvas" width="528" height="528" aria-label="Plansza gry"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div id="overlay-faces" class="overlay-faces" aria-hidden="true"></div>
+            <h2 id="overlay-title">Uciekaj przed ekipą!</h2>
+            <p id="overlay-desc">
+              Zbierz wszystkie pierniczki i nie daj się złapać. Barszczyk daje chwilową przewagę!
+            </p>
+            <div class="overlay-actions">
+              <button id="start-btn" class="primary-btn" type="button">Graj! 🎄</button>
+              <button id="peek-card-btn" class="secondary-btn hidden" type="button">Otwórz kartkę mimo to 🎁</button>
+            </div>
+            <p class="controls-hint">Przesuń palcem, użyj przycisków lub strzałek</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dpad" aria-label="Sterowanie">
+        <button class="dpad-btn up" data-dir="up" type="button" aria-label="Góra">▲</button>
+        <div class="dpad-mid">
+          <button class="dpad-btn left" data-dir="left" type="button" aria-label="Lewo">◀</button>
+          <button class="dpad-btn down" data-dir="down" type="button" aria-label="Dół">▼</button>
+          <button class="dpad-btn right" data-dir="right" type="button" aria-label="Prawo">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <div id="card-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="card-title">
+    <div class="modal-backdrop"></div>
+    <div class="card-shell">
+      <div id="envelope-stage" class="envelope-stage">
+        <button id="open-envelope-btn" class="envelope-btn" type="button">
+          <span class="envelope-flap"></span>
+          <span class="envelope-body">
+            <span class="envelope-seal">🎁</span>
+            <span class="envelope-text">Kliknij, żeby otworzyć kartkę!</span>
+          </span>
+        </button>
+      </div>
+
+      <article id="christmas-card" class="christmas-card hidden">
+        <div class="card-lights" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div id="card-image-wrap" class="card-image-wrap hidden">
+          <img id="card-image" alt="Kartka świąteczna" />
+        </div>
+
+        <div id="card-text-wrap" class="card-text-wrap">
+          <span id="card-badge" class="card-badge">WESOŁYCH ŚWIĄT!</span>
+          <h2 id="card-title" class="card-title">Udało Ci się uciec!</h2>
+          <p id="card-message" class="card-message"></p>
+          <p id="card-signature" class="card-signature"></p>
+        </div>
+
+        <p id="card-footer" class="card-footer"></p>
+
+        <div class="card-actions">
+          <button id="replay-btn" class="primary-btn" type="button">Zagraj jeszcze raz 🎄</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="card-config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
